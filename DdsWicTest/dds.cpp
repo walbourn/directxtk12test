@@ -61,6 +61,7 @@ namespace Microsoft
 #include "DirectXHelpers.h"
 #include "ScreenGrab.h"
 
+#define D3DX12_NO_CHECK_FEATURE_SUPPORT_CLASS
 #ifdef USING_DIRECTX_HEADERS
 #include <directx/d3dx12.h>
 #else
@@ -79,6 +80,12 @@ using namespace DirectX;
 using Microsoft::WRL::ComPtr;
 
 #define DXTEX_MEDIA_PATH L"%DIRECTXTEX_MEDIA_PATH%\\"
+
+#if defined(USING_DIRECTX_HEADERS) && defined(__MINGW32__)
+// Workaround for issue with libdxguid.a
+extern "C" const GUID __declspec(selectany) IID_ID3D12Device16
+    = { 0xb34a50dd, 0xe102, 0x428f, { 0x82, 0xa0, 0x82, 0x29, 0x4a, 0x27, 0xbb, 0xe6 } };
+#endif
 
 namespace
 {

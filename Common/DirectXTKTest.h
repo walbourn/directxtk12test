@@ -39,3 +39,9 @@
 #include "DeviceResourcesPC.h"
 
 #endif
+
+#if defined(USING_DIRECTX_HEADERS) && defined(__MINGW32__)
+// Workaround for issue with libdxguid.a
+extern "C" const GUID __declspec(selectany) IID_ID3D12Device16
+    = { 0xb34a50dd, 0xe102, 0x428f, { 0x82, 0xa0, 0x82, 0x29, 0x4a, 0x27, 0xbb, 0xe6 } };
+#endif

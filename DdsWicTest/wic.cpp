@@ -60,6 +60,7 @@ namespace Microsoft
 #include "ScreenGrab.h"
 #include "DDSTextureLoader.h"
 
+#define D3DX12_NO_CHECK_FEATURE_SUPPORT_CLASS
 #ifdef USING_DIRECTX_HEADERS
 #include <directx/d3dx12.h>
 #else
