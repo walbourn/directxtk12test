@@ -663,11 +663,24 @@ if((NOT BUILD_BVT) AND BUILD_BINPLACE)
   endif()
 
   if(BUILD_GAMEINPUT)
+    # This also handles keyboardtest, mousetest since they share a bin folder.
     add_custom_command(TARGET gamepadtest POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E $<IF:$<BOOL:$<TARGET_RUNTIME_DLLS:gamepadtest>>,copy,true>
         $<TARGET_RUNTIME_DLLS:gamepadtest> $<TARGET_FILE_DIR:gamepadtest>
         COMMAND_EXPAND_LISTS
         )
+
+    if(TARGET Microsoft::GameInput)
+      get_target_property(runtime_Files Microsoft::GameInput INTERFACE_RUNTIME_FILES)
+
+      if(runtime_Files)
+        add_custom_command(TARGET gamepadtest POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy
+            ${runtime_Files} $<TARGET_FILE_DIR:gamepadtest>
+            COMMAND_EXPAND_LISTS
+            )
+      endif()
+    endif()
   endif()
 
   if(TARGET Microsoft::DirectX12-Agility)
